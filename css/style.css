@@ -1,0 +1,387 @@
+/* ==========================================================================
+   Portfolio: Nikita Krumm
+   1. Variables   2. Base   3. Navigation   4. Hero   5. Filters
+   6. Projects    7. Ehrenamt   8. Lightbox   9. Footer
+   10. Small screens   11. Reduced motion
+   ========================================================================== */
+
+
+/* 1. Variables
+   ========================================================================== */
+:root {
+  /* colors */
+  --bg:     #ffffff;
+  --ink:    #000000;
+  --accent: #14287A;   /* dark blue */
+  --tint:   #EEF1FA;   /* panel behind project images */
+  --line:   #D9DEEE;
+  --glow:   #EEF2FD;   /* top of the background fade */
+
+  /* sizes */
+  --glow-height:  650px;   /* how far the background fade reaches */
+  --column-width: 960px;   /* width of the centered project column */
+  --radius:       14px;
+
+  /* type */
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+
+/* 2. Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--glow) 0, var(--bg) var(--glow-height)) no-repeat, var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: min(1100px, 100% - 3rem);
+  margin-inline: auto;
+}
+
+
+/* 3. Navigation
+   ========================================================================== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 0;
+  font-weight: 500;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+nav a.contact {
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 2px;
+}
+
+
+/* 4. Hero
+   ========================================================================== */
+.hero {
+  min-height: 70svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 3rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(3.4rem, 15vw, 12rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+.hero p {
+  max-width: 34rem;
+  margin: 2rem 0 0;
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+}
+
+.hero-line {
+  position: relative;
+  height: 1px;
+  margin-top: 3rem;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.hero-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: draw 1.4s 0.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes draw {
+  to { transform: scaleX(1); }
+}
+
+
+/* 5. Filters
+   ========================================================================== */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem 0 3rem;
+}
+
+.chip {
+  padding: 0.5rem 1.1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+
+/* 6. Projects
+   ========================================================================== */
+
+/* One block per type of design */
+.group {
+  max-width: var(--column-width);
+  margin: 0 auto 4rem;
+}
+
+.group-title {
+  margin: 0 0 2rem;
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.group-title::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin: 0.75rem auto 0;
+  background: var(--accent);
+}
+
+/* One project */
+.project {
+  margin-bottom: 3.5rem;
+  text-align: center;
+}
+
+.project:last-child {
+  margin-bottom: 0;
+}
+
+.project-title {
+  margin: 1.5rem 0 0.5rem;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.project-text {
+  max-width: 36rem;
+  margin: 0.75rem auto 1rem;
+}
+
+.project-link {
+  font-weight: 700;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tools li {
+  padding: 0.1rem 0.8rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Image panel (columns per row come from --n, set in main.js) */
+.gallery {
+  --gap: 1rem;
+  --cols: var(--n, 1);
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--gap);
+  padding: 1.5rem;
+  background: var(--tint);
+  border-radius: var(--radius);
+
+  /* revealed once when scrolled into view */
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.project.reached .gallery {
+  clip-path: inset(0);
+}
+
+.shot {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gallery.icons img {
+  filter: drop-shadow(0 2px 8px rgba(20, 40, 122, 0.18));
+}
+
+.gallery.wide .shot {
+  max-width: 560px;
+}
+
+
+/* 7. Ehrenamt
+   ========================================================================== */
+.volunteer {
+  max-width: var(--column-width);
+  margin: 0 auto;
+  padding: 3rem 0 4rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.volunteer p {
+  max-width: 38rem;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+
+
+/* 8. Lightbox (enlarged image)
+   ========================================================================== */
+dialog#lightbox {
+  max-width: min(92vw, 900px);
+  padding: 1rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--bg);
+  cursor: zoom-out;
+}
+
+dialog#lightbox::backdrop {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+dialog#lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 85vh;
+  margin: auto;
+}
+
+
+/* 9. Footer
+   ========================================================================== */
+footer {
+  padding: 3rem 0 4rem;
+  border-top: 1px solid var(--line);
+}
+
+footer h2 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+footer p {
+  margin: 1rem 0 0;
+}
+
+
+/* 10. Small screens
+   ========================================================================== */
+@media (max-width: 700px) {
+  .gallery {
+    --cols: min(var(--n, 1), 2);
+    padding: 1rem;
+  }
+
+  .gallery.wide,
+  .gallery.screens {
+    --cols: 1;
+  }
+
+  .group {
+    margin-bottom: 3rem;
+  }
+}
+
+
+/* 11. Reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .hero-line::after {
+    animation: none;
+    transform: none;
+  }
+
+  .gallery {
+    clip-path: none;
+    transition: none;
+  }
+}
